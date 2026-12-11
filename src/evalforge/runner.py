@@ -28,6 +28,12 @@ def load_cases(path: Path) -> tuple[EvaluationCase, ...]:
             raise ValueError(msg) from error
         if not isinstance(raw, dict):
             raise ValueError(f"case must be a JSON object on line {line_number}")
+        unknown = set(raw) - {
+            "id", "feature", "scenario", "prompt", "required_phrases", "minimum_citations", "tags"
+        }
+        if unknown:
+            names = ", ".join(sorted(unknown))
+            raise ValueError(f"unknown case fields on line {line_number}: {names}")
         case = EvaluationCase(
             id=_string(raw, "id", line_number),
             feature=_string(raw, "feature", line_number),

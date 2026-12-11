@@ -53,6 +53,16 @@ def test_loader_rejects_empty_suites_and_non_object_cases(tmp_path, contents: st
         load_cases(source)
 
 
+def test_loader_rejects_misspelled_criteria(tmp_path) -> None:
+    source = tmp_path / "cases.jsonl"
+    source.write_text(
+        json.dumps({"id": "a", "feature": "f", "scenario": "s", "prompt": "q",
+                    "minimum_citation": 1}), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="unknown case fields on line 1: minimum_citation"):
+        load_cases(source)
+
+
 def test_summary_tracks_feature_and_assertion_success_rates(tmp_path) -> None:
     source = tmp_path / "cases.jsonl"
     source.write_text(
