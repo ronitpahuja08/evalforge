@@ -1,5 +1,26 @@
 # EvalForge
 
+## Start here
+
+**Question:** When an AI workflow changes, which explicit expectations still pass, and which case failed?
+
+The initial implementation loads JSONL cases, applies deterministic answer/citation assertions, and saves inspectable traces and JSON reports.
+
+### Reproduce the offline example
+
+From a clone of this repository:
+
+```sh
+git clone https://github.com/ronitpahuja08/evalforge.git
+cd evalforge
+python -m pip install -e ".[dev]"
+python -m evalforge.cli run examples/support_cases.jsonl --report reports/demo.json
+```
+
+Read [the two input cases](examples/support_cases.jsonl), [the demo candidate](src/evalforge/cli.py), and the generated `reports/demo.json` together. The bundled answers satisfy the refund-window and account-deletion cases; changing a required phrase makes the relevant assertion fail.
+
+**Scope:** the CLI runs a deterministic offline stand-in. A passing demo proves those assertions pass for those bundled answers; it does not benchmark a live LLM, validate citation contents, or establish production RAG quality. Human review and judge calibration remain roadmap work.
+
 EvalForge is a local-first evaluation harness for AI and RAG workflows. It starts with the parts that should be cheap and dependable: representative cases, explicit success criteria, deterministic assertions, structured traces, and reproducible reports.
 
 It is intentionally provider-independent. A candidate can be an LLM application, a RAG pipeline, or a deterministic function used in tests.
