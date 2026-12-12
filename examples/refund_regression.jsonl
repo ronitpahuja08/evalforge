@@ -1,0 +1,1 @@
+{"id":"refund-regression","feature":"support","scenario":"incorrect-refund-window","prompt":"What is the refund window?","required_phrases":["60 days"],"minimum_citations":1,"tags":["regression","synthetic"]}

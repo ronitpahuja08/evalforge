@@ -21,6 +21,14 @@ Read [the two input cases](examples/support_cases.jsonl), [the demo candidate](s
 
 **Scope:** the CLI runs a deterministic offline stand-in. A passing demo proves those assertions pass for those bundled answers; it does not benchmark a live LLM, validate citation contents, or establish production RAG quality. Human review and judge calibration remain roadmap work.
 
+### Inspect a failing case
+
+```sh
+python -m evalforge.cli run examples/refund_regression.jsonl --report reports/regression.json
+```
+
+This synthetic case expects `60 days`, while the demo candidate says `30 days`. The command reports `FAIL refund-regression: required_phrase`, writes the report, and exits with status 1. Open `reports/regression.json` and inspect the `required_phrase` assertion and candidate response. Run the passing suite above for comparison. This is a deliberately mismatched test fixture, not a claim about a real refund policy; automated report-to-report comparison is still planned.
+
 EvalForge is a local-first evaluation harness for AI and RAG workflows. It starts with the parts that should be cheap and dependable: representative cases, explicit success criteria, deterministic assertions, structured traces, and reproducible reports.
 
 It is intentionally provider-independent. A candidate can be an LLM application, a RAG pipeline, or a deterministic function used in tests.
