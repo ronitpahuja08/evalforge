@@ -21,6 +21,8 @@ Read [the two input cases](examples/support_cases.jsonl), [the demo candidate](s
 
 **Scope:** the CLI runs a deterministic offline stand-in. A passing demo proves those assertions pass for those bundled answers; it does not benchmark a live LLM, validate citation contents, or establish production RAG quality. Human review and judge calibration remain roadmap work.
 
+Citation requirements count distinct citation strings after whitespace trimming. Repeating the same citation cannot satisfy a higher minimum; this check does not determine whether different strings refer to the same source.
+
 ### Inspect a failing case
 
 ```sh

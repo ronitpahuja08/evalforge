@@ -22,10 +22,14 @@ def evaluate_response(
         )
         for phrase in case.required_phrases
     )
+    citation_count = len(set(response.citations))
     citation_result = AssertionResult(
         code="citation_count",
-        outcome="pass" if len(response.citations) >= case.minimum_citations else "fail",
-        detail=f"expected at least {case.minimum_citations}; received {len(response.citations)}",
+        outcome="pass" if citation_count >= case.minimum_citations else "fail",
+        detail=(
+            f"expected at least {case.minimum_citations} distinct citations; "
+            f"received {citation_count}"
+        ),
     )
     uuid_result = AssertionResult(
         code="no_exposed_uuid",
